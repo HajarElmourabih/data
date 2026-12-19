@@ -76,3 +76,7 @@
 ## Limite de l'export
 export_lakehouse/ contient d'anciens fichiers Parquet de patients et payers (avant la correction du ZIP).
 Le fichier courant est celui dont la colonne ZIP est de type texte (VARCHAR). Sinon, patients apparait en double (7078 lignes au lieu de 3539).
+
+## Limite de l'export
+export_lakehouse/ contient d'anciens fichiers Parquet de patients et payers (avant la correction du ZIP).
+Le fichier courant est celui dont la colonne ZIP est de type texte (VARCHAR). Sinon, patients apparait en double (7078 lignes au lieu de 3539).
