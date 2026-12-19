@@ -80,3 +80,35 @@ Le fichier courant est celui dont la colonne ZIP est de type texte (VARCHAR). Si
 ## Limite de l'export
 export_lakehouse/ contient d'anciens fichiers Parquet de patients et payers (avant la correction du ZIP).
 Le fichier courant est celui dont la colonne ZIP est de type texte (VARCHAR). Sinon, patients apparait en double (7078 lignes au lieu de 3539).
+
+## Mise a jour : concepts et sensibilite des colonnes (travail du binome)
+- graph_full.json contient maintenant 986 noeuds et 1 382 relations, en deux couches :
+  - Couche 1 (710 noeuds) : LHDataset 38, LHColumn 429, LHFile 235, LHFormat 4, LHDuplicateGroup 4.
+  - Couche 2 (276 noeuds) : LHLakeColumn 239, LHTable 29, Concept 8.
+- Attention : scripts/import_graph_full.py affichait 710 noeuds et 1 004 relations. Avec le nouveau fichier,
+  les totaux attendus sont 986 et 1 382.
+
+### Concepts
+- Liste fermee de 8 concepts : Demographie, Soins cliniques, Medicaments, Facturation et assurance,
+  Organisation, Genomique, Imagerie, Donnees brutes FHIR.
+- HAS_CONCEPT (source=regle) : 29 tables rattachees par une regle ecrite a la main (scripts/concepts_lakehouse.py).
+- HAS_CONCEPT_LLM (source=llm, llama3.2) : 29 choix du LLM, un concept par table (scripts/concepts_llm.py).
+  scripts/concepts_llm_patients.py refait la question pour patients seulement (3 essais).
+- Accord regle/LLM : 22 tables sur 29 (76 %). C'est un accord avec une regle choisie par les auteurs,
+  pas une precision. Valable pour llama3.2 seulement.
+- 7 desaccords (regle -> LLM) :
+  gold.fhir_par_type : Donnees brutes FHIR -> Soins cliniques
+  synthea.fhir_resources : Donnees brutes FHIR -> Soins cliniques
+  synthea.encounters : Soins cliniques -> Facturation et assurance
+  synthea.patients : Demographie -> Donnees brutes FHIR
+  synthea.organizations : Organisation -> Soins cliniques
+  synthea.providers : Organisation -> Donnees brutes FHIR
+  synthea.supplies : Medicaments -> Soins cliniques
+- A confirmer : quel passage (premier ou concepts_llm_patients.py) est stocke pour patients.
+
+### Sensibilite des colonnes (239 colonnes LHLakeColumn)
+- Scripts colonnes_llm.py et colonnes_llm_v2.py : chez le binome, absents de ce depot a la date de cette note.
+- Le graph_full.json de ce depot ne contient pas la propriete sensible_final (0 occurrence).
+- Resultats (a remplir apres reponse du binome) : rappel [..], precision [..], denominateur [..].
+- Reserves : reference revisee apres avoir vu les sorties du LLM, par une seule personne, sans validation
+  de l'encadrant ; 5 reponses invalides sur 239 ; niveau "direct" sous-estime (nom, prenom, permis, passeport).
