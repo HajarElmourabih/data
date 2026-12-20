@@ -55,3 +55,7 @@
 - Dates incoherentes : 70 (medications, STOP < START), confirmees sur Silver comme sur le brut.
 - Valeurs negatives : 0 dans les colonnes de couts detectees par nom (COST, COVERAGE, EXPENSES, INCOME, QUANTITY, AMOUNT).
 - Limites : detection par nom de colonne ; dates en texte ignorees (devices, FHIR) ; sur payers (10 lignes) presque toutes les colonnes sortent uniques, seul Id est une vraie cle.
+
+## Notes des 38 descriptions (relues, une seule personne)
+- v1 (exemple medical) : oui=30 partiel=7 non=1 (79 %). v2 (exemple boutique) : oui=25 partiel=10 non=3 (66 %).
+- Relecture limitee aux lignes non "oui" ; notes fondees sur les noms de colonnes, pas sur les valeurs.
