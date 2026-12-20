@@ -48,3 +48,10 @@
 - Ollama : num_ctx 1024 ; sans exemple ou format impose, llama3.2 repond {}.
 - Disque presque plein : verifier l'espace avant Spark ou Ollama.
 - Ne jamais mettre infra/.env ni le mot de passe Neo4j dans un fichier du depot.
+
+## Qualite v2 (scripts/qualite_v2.py, mesuree sur les Parquet Silver)
+- 22 tables mesurees (supplies vide). patients et payers : seul le Parquet courant (ZIP en texte) est lu.
+- Proprietes : distinct_count, duplicate_values, unique_all, negative_values (colonnes), date_violations, quality_version (tables).
+- Dates incoherentes : 70 (medications, STOP < START), confirmees sur Silver comme sur le brut.
+- Valeurs negatives : 0 dans les colonnes de couts detectees par nom (COST, COVERAGE, EXPENSES, INCOME, QUANTITY, AMOUNT).
+- Limites : detection par nom de colonne ; dates en texte ignorees (devices, FHIR) ; sur payers (10 lignes) presque toutes les colonnes sortent uniques, seul Id est une vraie cle.
