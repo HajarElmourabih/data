@@ -69,6 +69,14 @@ def main():
             t, rows_graphe = rec["n"], rec["r"]
             schema, n = t.split(".", 1)
             fl = [f for f in files if f"/{schema}/{n}/" in f and "/data/" in f]
+            if n in ("patients", "payers"):
+                # ne garder que le Parquet courant (ZIP en texte), pas l'ancien (ZIP en entier)
+                keep = []
+                for f in fl:
+                    typ = {r[0]: r[1] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{f}')").fetchall()}
+                    if typ.get("ZIP") == "VARCHAR":
+                        keep.append(f)
+                fl = keep
             if not fl:
                 sautees.append((t, "aucun fichier"))
                 continue
