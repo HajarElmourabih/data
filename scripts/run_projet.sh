@@ -31,6 +31,7 @@ do_graphe() {
   step "Concepts (regle)"; run $N4 scripts/concepts_lakehouse.py
   step "Qualite : valeurs manquantes"; run $N4D scripts/qualite_lakehouse.py
   step "Correctif patients/payers"; run $N4D scripts/qualite_fix_zip.py
+  step "Correctif patients/payers"; run $N4D scripts/qualite_fix_zip.py
   step "Qualite v2 (unicite, doublons, dates, negatifs)"; run $N4D scripts/qualite_v2.py --appliquer
   step "Liens verifies sur Silver"; run $N4D scripts/verifier_liens_silver.py
 }
